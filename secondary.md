@@ -1,14 +1,14 @@
-# HMS Medico | 22 additional findings
+# Codex Submissions
 
-The [short report](report.md) covers seven business workflows. The [full report](../full-report.md) contains all 29 findings. The numbers below match the full report so reviewers can cross-reference the evidence.
+## Secondary Issues: Detailed Steps
 
-These additional findings include related symptoms, validation gaps and controls that remained available in unexpected states. The order reflects submission priority. An enabled button alone does not establish that submitting the action would succeed.
+These 22 findings continue the numbering from the [seven primary issues](README.md). They cover related workflow problems, input validation and actions that remained available after a status change. Where testing stopped at an enabled button, the result describes only what the interface allowed us to open or select.
 
-Use synthetic records in the student demo. Counts reflect the shared workspace during testing on 12 and 13 December 2026.
+Use synthetic records in the HMS Medico student demo. Counts reflect the shared workspace on 12 and 13 December 2026.
 
 ## Scheduling and care records
 
-### 13. A cancelled visit can be marked Completed after its slot is rebooked
+### 8. A cancelled visit can be marked Completed after its slot is rebooked
 
 **Page:** Appointments
 
@@ -24,7 +24,7 @@ Use synthetic records in the student demo. Counts reflect the shared workspace d
 
 **Actual behaviour:** The original visit changed directly from **Cancelled** to **Completed**. The replacement remained **Scheduled** for the same doctor, patient and time after reload.
 
-### 17. A future appointment can be marked Completed
+### 9. A future appointment can be marked Completed
 
 **Page:** Appointments
 
@@ -39,7 +39,7 @@ Use synthetic records in the student demo. Counts reflect the shared workspace d
 
 **Actual behaviour:** On 12 December 2026, the app marked a visit scheduled for 18 February 2027 as **Completed** without warning. The future date and completed status both persisted.
 
-### 11. A visit in the year 1 appears under “Upcoming appointments”
+### 10. A visit in the year 1 appears under “Upcoming appointments”
 
 **Page:** Appointments and Overview
 
@@ -54,7 +54,7 @@ Use synthetic records in the student demo. Counts reflect the shared workspace d
 
 **Actual behaviour:** The visit saved as **Scheduled** with the date `0001-01-01`. Overview displayed it as **Jan 1, 1** from 11:00 to 11:30 after reload.
 
-### 15. A visit can end before it starts
+### 11. A visit can end before it starts
 
 **Page:** Appointments
 
@@ -68,7 +68,7 @@ Use synthetic records in the student demo. Counts reflect the shared workspace d
 
 **Actual behaviour:** The app saved a **Scheduled** visit from 16:30 to 16:00 on a single date. After reload, nothing indicated that the visit ended the next day.
 
-### 16. A visit can start and end at exactly the same time
+### 12. A visit can start and end at exactly the same time
 
 **Page:** Appointments
 
@@ -82,7 +82,7 @@ Use synthetic records in the student demo. Counts reflect the shared workspace d
 
 **Actual behaviour:** The visit appeared as **Scheduled** from 13:00 to 13:00 and kept those times after reload.
 
-### 20. A follow-up date can precede the visit
+### 13. A follow-up date can precede the visit
 
 **Page:** Medical records
 
@@ -97,7 +97,7 @@ Use synthetic records in the student demo. Counts reflect the shared workspace d
 
 **Actual behaviour:** The saved record showed a follow-up one month before the visit. Both dates persisted after reload.
 
-### 21. Medical records retain a nonnumeric pulse and negative measurements
+### 14. Medical records retain a nonnumeric pulse and negative measurements
 
 **Page:** Medical records
 
@@ -113,7 +113,7 @@ Use synthetic records in the student demo. Counts reflect the shared workspace d
 
 ## Billing, navigation and filters
 
-### 2. The Total column shows the remaining balance after payment
+### 15. The Total column shows the remaining balance after payment
 
 **Page:** Billing
 
@@ -128,7 +128,7 @@ Use synthetic records in the student demo. Counts reflect the shared workspace d
 
 **Actual behaviour:** Both columns showed ₹60 when the invoice was **Partial** and ₹0 when it was **Paid**. The invoice details still showed a total of ₹90.
 
-### 5. Three “View all” links open unfiltered lists
+### 16. Three “View all” links open unfiltered lists
 
 **Page:** Overview, Appointments, Laboratory and Billing
 
@@ -142,7 +142,7 @@ Use synthetic records in the student demo. Counts reflect the shared workspace d
 
 **Actual behaviour:** The first page of each destination included unrelated entries. Appointments and Laboratory showed cancelled records, and Billing showed paid invoices.
 
-### 6. The Department filter matches a doctor’s specialization
+### 17. The Department filter matches a doctor’s specialization
 
 **Page:** Care team
 
@@ -156,7 +156,7 @@ Use synthetic records in the student demo. Counts reflect the shared workspace d
 
 **Actual behaviour:** The correct department returned no rows. Entering the specialization in **Department** returned the doctor, whose row displayed a different department.
 
-### 14. Cleared appointment filters return when the page reloads
+### 18. Cleared appointment filters return when the page reloads
 
 **Page:** Overview and Appointments
 
@@ -170,7 +170,7 @@ Use synthetic records in the student demo. Counts reflect the shared workspace d
 
 **Actual behaviour:** **Clear** expanded the list from 16 visits to 1,749 but left the date and scheduled status in the address. Reloading restored both filters and the original 16 visits.
 
-### 24. Browser Back restores the patient list but leaves the wrong name in the header
+### 19. Browser Back restores the patient list but leaves the wrong name in the header
 
 **Page:** Global patient search and Patients
 
@@ -185,7 +185,7 @@ Use synthetic records in the student demo. Counts reflect the shared workspace d
 
 **Actual behaviour:** The address, directory search and results returned to the first query. The header retained the second name. Pressing Enter switched the results back to the second patient. The same mismatch occurred when the first query was an email address.
 
-### 7. The patient directory starts at Page 0
+### 20. The patient directory starts at Page 0
 
 **Page:** Patients
 
@@ -201,7 +201,7 @@ Use synthetic records in the student demo. Counts reflect the shared workspace d
 
 ## Directory and catalog data
 
-### 23. The booking form cannot distinguish doctors with the same name and specialization
+### 21. The booking form cannot distinguish doctors with the same name and specialization
 
 **Page:** Care team and Appointments
 
@@ -216,7 +216,7 @@ Use synthetic records in the student demo. Counts reflect the shared workspace d
 
 **Actual behaviour:** The directory showed two distinct staff references. Both booking suggestions displayed the same name and specialization with no visible way to tell them apart.
 
-### 18. An active patient can have a future date of birth
+### 22. An active patient can have a future date of birth
 
 **Page:** Patients
 
@@ -230,7 +230,7 @@ Use synthetic records in the student demo. Counts reflect the shared workspace d
 
 **Actual behaviour:** The patient’s date of birth changed from 29 February 2000 to 29 February 2032. Both the directory and the reopened details showed the future date.
 
-### 19. Patient and staff phone fields accept letters without any digits
+### 23. Patient and staff phone fields accept letters without any digits
 
 **Page:** Patients and Care team
 
@@ -245,7 +245,7 @@ Use synthetic records in the student demo. Counts reflect the shared workspace d
 
 **Actual behaviour:** Both forms reported success. The patient and doctor still had `abc` in **Phone** after reload.
 
-### 22. Two differently priced laboratory tests share the same code without a warning
+### 24. Two differently priced laboratory tests share the same code without a warning
 
 **Page:** Laboratory, Test catalog
 
